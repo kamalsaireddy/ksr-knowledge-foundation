@@ -633,10 +633,70 @@
   function impactStrip() {
     $$('[data-render="impact-strip"]').forEach(function (el) {
       var items = (DATA.impact || []).filter(function (i) { return typeof i.value === "number" && i.value > 0; });
-      el.innerHTML = items.map(function (i) {
+      var open = visible(DATA.opportunities).filter(function (o) { return !(o.deadline && toDate(o.deadline) < new Date()); }).length;
+      el.innerHTML = (open ? '<li class="live"><strong>' + open + '</strong><span>Opportunities open right now</span></li>' : "") +
+        items.map(function (i) {
         return "<li><strong>" + i.value.toLocaleString("en-IN") + "</strong><span>" + esc(i.label) + "</span></li>";
       }).join("") + "<li><strong>100%</strong><span>Free, no fees ever</span></li>";
     });
+  }
+
+
+  /* ---------- Alerts: WhatsApp Channel (falls back to LinkedIn) ---------- */
+  var WA_GLYPH = '<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M17.2 14.3c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z" fill="#fff"/></svg>';
+  function alerts() {
+    var ch = safeUrl(CFG.whatsappChannel || "");
+    var li = (CFG.social || []).filter(function (l) { return /linkedin\.com/i.test(l.url || "") && safeUrl(l.url); })[0];
+    $$('[data-render="alerts"]').forEach(function (el) {
+      var compact = el.hasAttribute("data-compact");
+      if (ch) {
+        el.innerHTML = '<div class="alert-band' + (compact ? " compact" : "") + '"><div><h2 class="alert-title">Never miss a deadline</h2><p class="mb-0">Get new verified jobs, internships and scholarships on WhatsApp. Free, and you can leave anytime.</p></div>' +
+          '<a class="btn btn-wa" href="' + esc(ch) + '" target="_blank" rel="noopener">' + WA_GLYPH + "Get alerts on WhatsApp</a></div>";
+      } else if (li) {
+        el.innerHTML = '<div class="alert-band' + (compact ? " compact" : "") + '"><div><h2 class="alert-title">Never miss a deadline</h2><p class="mb-0">We post new verified openings on LinkedIn every week. Follow us to get them in your feed.</p></div>' +
+          '<a class="btn btn-primary" href="' + esc(li.url) + '" target="_blank" rel="noopener">' + LI_ICON + "Follow for updates</a></div>";
+      } else { el.hidden = true; }
+    });
+    var num = String(CFG.whatsappNumber || "").replace(/[^0-9]/g, "");
+    $$('[data-render="whatsapp-chat"]').forEach(function (el) {
+      if (!num) { el.hidden = true; return; }
+      el.hidden = false;
+      el.innerHTML = '<a class="btn btn-wa" href="https://wa.me/' + num + '" target="_blank" rel="noopener">' + WA_GLYPH + "Chat on WhatsApp</a>";
+    });
+    if (ch) $$('[data-render="social"]').forEach(function (ul) {
+      ul.insertAdjacentHTML("afterbegin", '<li><a class="icon-link" href="' + esc(ch) + '" target="_blank" rel="noopener">' + WA_GLYPH + "WhatsApp alerts</a></li>");
+    });
+  }
+
+  /* ---------- Moments (real photos) ---------- */
+  function moments() {
+    var list = (window.KSR_MOMENTS || []).filter(function (p) { return p && p.image; });
+    $$('[data-render="moments"]').forEach(function (el) {
+      var sec = el.closest("[data-moments-section]");
+      if (!list.length) { if (sec) sec.hidden = true; return; }
+      if (sec) sec.hidden = false;
+      el.innerHTML = '<div class="moments">' + list.slice(0, 6).map(function (p) {
+        return '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy">' + (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>";
+      }).join("") + "</div>";
+    });
+  }
+
+  /* ---------- Written guides ---------- */
+  function guides() {
+    var list = window.KSR_GUIDES || [];
+    $$('[data-render="guides"]').forEach(function (el) {
+      var sec = el.closest("section");
+      if (!list.length) { if (sec) sec.hidden = true; return; }
+      el.innerHTML = '<div class="guide-list">' + list.map(function (g) {
+        return '<a class="guide-card" href="' + esc(g.url) + '">' + topicIcon(g.topic) + '<span class="guide-title">' + esc(g.title) + '</span><span class="guide-desc">' + esc(g.description) + '</span><span class="small">' + (g.minutes ? g.minutes + " min read" : "Guide") + "</span></a>";
+      }).join("") + "</div>";
+    });
+  }
+
+  /* ---------- Show Events in the menu only when one is coming up ---------- */
+  function navEvents() {
+    var up = visible(DATA.events).some(function (ev) { var d = toDate(ev.end || ev.start); return d && d >= new Date(); });
+    $$("[data-nav-events]").forEach(function (li) { if (up || li.querySelector("[aria-current]")) li.hidden = false; });
   }
 
   /* ---------- Home: latest opportunities ---------- */
@@ -668,8 +728,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    opportunitiesPreview(); impactStrip(); videoRow(); reveal(); analytics();
-    fillOrg(); menu(); impact(); events(); videos(); opportunities(); resources(); campaigns(); faqs(); tabs(); prefill();
+    opportunitiesPreview(); impactStrip(); videoRow(); moments(); guides(); navEvents(); analytics();
+    fillOrg(); menu(); impact(); events(); videos(); opportunities(); resources(); campaigns(); faqs(); tabs(); prefill(); alerts(); reveal();
     $$("form[data-form]").forEach(bindForm);
     var cfgForms = CFG.forms || {};
     var live = cfgForms.provider === "web3forms" ? !!cfgForms.web3formsKey && !/PASTE/.test(cfgForms.web3formsKey) : cfgForms.provider === "formspree" ? !!cfgForms.formspreeEndpoint : false;

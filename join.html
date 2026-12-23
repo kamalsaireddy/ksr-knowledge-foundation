@@ -18,19 +18,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="config.js?v=6" defer></script>
-<script src="content.js?v=6" defer></script>
-<script src="main.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="config.js?v=7" defer></script>
+<script src="content.js?v=7" defer></script>
+<script src="main.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img class="brand-mark" src="logo.svg?v=6" width="40" height="40" alt=""><span class="brand-name"><span data-org>KSR Knowledge Foundation</span><small data-tagline>Knowledge. Language. Opportunity.</small></span></a>
+    <a class="brand" href="index.html"><img class="brand-mark" src="logo.svg?v=7" width="40" height="40" alt=""><span class="brand-name"><span data-org>KSR Knowledge Foundation</span><small data-tagline>Knowledge. Language. Opportunity.</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-list"><li class="nav-home"><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="books.html">Books</a></li><li><a href="english.html">English</a></li><li><a href="events.html">Events</a></li><li><a href="learn.html">Learning hub</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="contact.html">Contact</a></li><li><a class="btn btn-primary" href="join.html" aria-current="page">Join</a></li></ul>
+      <ul class="nav-list"><li class="nav-home"><a href="index.html">Home</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="learn.html">Learn</a></li><li><a href="books.html">Books</a></li><li><a href="english.html">English</a></li><li data-nav-events hidden><a href="events.html">Events</a></li><li><a href="about.html">About</a></li><li><a class="btn btn-primary" href="join.html" aria-current="page">Join</a></li></ul>
     </nav>
   </div>
 </header>
@@ -38,14 +38,18 @@
 <section class="page-intro"><div class="wrap"><p class="breadcrumb"><a href="index.html">Home</a> / Join</p><h1>Join the community</h1><p class="lede">Follow us on LinkedIn and tell us a little about yourself. Joining is free and you can leave at any time.</p></div></section>
 <section class="section"><div class="wrap grid-2 grid-main-side">
   <div><form class="form" data-form="Community enrolment">
+    <p class="form-time">Takes about a minute. Only 4 questions are required.</p>
     <div class="form-row"><div class="field"><label for="j-name">Full name</label><input type="text" id="j-name" name="full_name" required aria-describedby="j-name-err" autocomplete="name"><p class="error-msg" id="j-name-err"></p></div><div class="field"><label for="j-email">Email address</label><input type="email" id="j-email" name="email" required aria-describedby="j-email-err" autocomplete="email"><p class="error-msg" id="j-email-err"></p></div></div>
-    <div class="form-row"><div class="field"><label for="j-phone">Phone number <span class="optional">(optional)</span></label><input type="tel" id="j-phone" name="phone" aria-describedby="j-phone-err" autocomplete="tel" inputmode="tel"><p class="error-msg" id="j-phone-err"></p></div><div class="field"><label for="j-city">City or area</label><input type="text" id="j-city" name="city_or_area" required aria-describedby="j-city-err" autocomplete="address-level2"><p class="error-msg" id="j-city-err"></p></div></div>
+    <div class="field"><label for="j-city">City or area</label><input type="text" id="j-city" name="city_or_area" required aria-describedby="j-city-err" autocomplete="address-level2"><p class="error-msg" id="j-city-err"></p></div>
     <fieldset class="field" data-required-group><legend>How would you like to take part?</legend><p class="hint">Choose all that apply.</p><div class="options"><label class="option"><input type="checkbox" name="participation" value="Student / Job Seeker" data-prefill="type"> <span>Student / Job Seeker</span></label><label class="option"><input type="checkbox" name="participation" value="Volunteer" data-prefill="type"> <span>Volunteer</span></label><label class="option"><input type="checkbox" name="participation" value="English Practice Participant" data-prefill="type"> <span>English Practice Participant</span></label><label class="option"><input type="checkbox" name="participation" value="Book Donation Volunteer" data-prefill="type"> <span>Book Donation Volunteer</span></label><label class="option"><input type="checkbox" name="participation" value="Career Mentor" data-prefill="type"> <span>Career Mentor</span></label><label class="option"><input type="checkbox" name="participation" value="Content Contributor" data-prefill="type"> <span>Content Contributor</span></label><label class="option"><input type="checkbox" name="participation" value="Event Participant" data-prefill="type"> <span>Event Participant</span></label><label class="option"><input type="checkbox" name="participation" value="Community Supporter" data-prefill="type"> <span>Community Supporter</span></label></div><p class="error-msg" role="alert"></p></fieldset>
+    <details class="more-fields"><summary>Tell us more <span class="optional">(optional)</span></summary><div class="more-fields-body">
+    <div class="field"><label for="j-phone">Phone number <span class="optional">(optional)</span></label><input type="tel" id="j-phone" name="phone" aria-describedby="j-phone-err" autocomplete="tel" inputmode="tel"><p class="error-msg" id="j-phone-err"></p></div>
     <fieldset class="field"><legend>Areas of interest <span class="optional">(optional)</span></legend><div class="options"><label class="option"><input type="checkbox" name="interests" value="Jobs & internships"> <span>Jobs & internships</span></label><label class="option"><input type="checkbox" name="interests" value="Scholarships"> <span>Scholarships</span></label><label class="option"><input type="checkbox" name="interests" value="English speaking"> <span>English speaking</span></label><label class="option"><input type="checkbox" name="interests" value="Interview preparation"> <span>Interview preparation</span></label><label class="option"><input type="checkbox" name="interests" value="Book donation"> <span>Book donation</span></label><label class="option"><input type="checkbox" name="interests" value="Digital skills"> <span>Digital skills</span></label><label class="option"><input type="checkbox" name="interests" value="Mentoring others"> <span>Mentoring others</span></label><label class="option"><input type="checkbox" name="interests" value="Creating videos or guides"> <span>Creating videos or guides</span></label></div><p class="error-msg" role="alert"></p></fieldset>
-    <div class="field"><label for="j-avail">Availability</label><select id="j-avail" name="availability" required aria-describedby="j-avail-err"><option value="">Choose one</option><option>Weekdays</option><option>Weekday evenings</option><option>Weekends</option><option>Flexible</option><option>Online only</option></select><p class="error-msg" id="j-avail-err"></p></div>
+    <div class="field"><label for="j-avail">Availability <span class="optional">(optional)</span></label><select id="j-avail" name="availability" aria-describedby="j-avail-err"><option value="">Not sure yet</option><option>Weekdays</option><option>Weekday evenings</option><option>Weekends</option><option>Flexible</option><option>Online only</option></select><p class="error-msg" id="j-avail-err"></p></div>
     <div class="field"><label for="j-skills">Relevant skills <span class="optional">(optional)</span></label><p class="hint" id="j-skills-hint">For example: teaching, design, recruiting, video editing.</p><input type="text" id="j-skills" name="skills" aria-describedby="j-skills-err j-skills-hint" ><p class="error-msg" id="j-skills-err"></p></div>
     <div class="field"><label for="j-intro">A short introduction <span class="optional">(optional)</span></label><textarea id="j-intro" name="introduction" maxlength="1000" aria-describedby="j-intro-err" ></textarea><p class="error-msg" id="j-intro-err"></p></div>
     <fieldset class="field"><legend>How can we contact you? <span class="optional">(optional)</span></legend><div class="options"><label class="option"><input type="checkbox" name="contact_preferences" value="Email updates" checked> <span>Email updates about events and opportunities</span></label><label class="option"><input type="checkbox" name="contact_preferences" value="WhatsApp messages"> <span>WhatsApp messages (only if you gave a number)</span></label></div></fieldset>
+    </div></details>
     <div class="consent">
   <label class="option"><input type="checkbox" name="privacy_consent" value="Yes" required> <span>I agree to the <a href="privacy.html" target="_blank">privacy policy</a> and to being contacted about this request.</span></label>
   <label class="option"><input type="checkbox" name="age_confirmation" value="Yes" required> <span>I am 18 or older, or a parent or guardian has agreed to me sharing these details.</span></label>
@@ -69,7 +73,7 @@
         <p data-requires-location hidden data-location></p>
       </div>
       <div><h2>Take part</h2><ul><li><a href="join.html">Join the community</a></li><li><a href="donate.html">Donate books</a></li><li><a href="donate.html#request">Request books</a></li><li><a href="get-involved.html">Volunteer or partner</a></li></ul></div>
-      <div><h2>Explore</h2><ul><li><a href="about.html">About us</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="english.html">English learning</a></li><li><a href="events.html">Events</a></li><li><a href="learn.html">Learning hub</a></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="about.html">About us</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="learn.html">Learning hub</a></li><li><a href="english.html">English learning</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><h2>Follow</h2><ul data-render="social"><li>Social channels coming soon</li></ul></div>
     </div>
     <div class="footer-stage">

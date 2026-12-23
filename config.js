@@ -38,6 +38,14 @@ window.KSR_CONFIG = {
   // Leave "" to hide the buttons.
   youtubeChannel: "",
 
+  // WhatsApp Channel for free opportunity alerts, e.g. "https://whatsapp.com/channel/0029Va..."
+  // Until this is filled in, the alert buttons invite people to follow on LinkedIn instead.
+  whatsappChannel: "",
+
+  // WhatsApp Business number for the "Chat on WhatsApp" button, digits only with country code, e.g. "919876543210".
+  // Leave "" to hide the button.
+  whatsappNumber: "",
+
   // Visitor statistics with GoatCounter (free, no cookies). Put your GoatCounter code here,
   // e.g. "ksrknowledge" for https://ksrknowledge.goatcounter.com. Leave "" to switch off.
   goatcounter: "ksrknowledgefoundation",

@@ -12,7 +12,7 @@ window.KSR_CONTENT = {
      Use real, recorded numbers only. null shows "To be updated". */
   impact: [
     { label: "Videos published", value: 3 },
-    { label: "Verified opportunities shared", value: 11 },
+    { label: "Verified opportunities shared", value: 18 },
     { label: "Books collected", value: null },
     { label: "Books distributed", value: null },
     { label: "Students reached", value: null },
@@ -21,7 +21,7 @@ window.KSR_CONTENT = {
     { label: "Community events held", value: null }
   ],
   // Only numbers you fill in are shown; items left as null stay hidden until you have real figures.
-  impactUpdated: "2026-11-09",
+  impactUpdated: "2026-12-23",
 
   /* ---------- Events ----------
      status: "open" (registration open), "closed", "full", "draft" (not confirmed yet)
@@ -183,116 +183,116 @@ window.KSR_CONTENT = {
      verified: the date YOU checked it. deadline: "" if none. */
   opportunities: [
     {
-      id: "sbi-sco-30-2026",
+      id: "nsp-central-schemes-2026-27",
+      levels: ["12th / ITI", "Diploma", "Graduate", "Postgraduate"],
+      region: "All India",
+      type: "Scholarship",
+      title: "NSP central scholarships 2026-27: PM-USP, AICTE Pragati, Saksham & Swanath",
+      organisation: "Government of India (National Scholarship Portal)",
+      description: "Central scholarships for college and technical students, including the PM-USP Central Sector Scheme and AICTE’s Pragati (girls), Saksham (students with disabilities) and Swanath schemes.",
+      eligibility: "Depends on the scheme; check your scheme’s rules on NSP. One Time Registration needed",
+      location: "All India (online)",
+      deadline: "2026-12-31",
+      deadlineNote: "student last date",
+      sourceUrl: "https://scholarships.gov.in/",
+      applyUrl: "https://scholarships.gov.in/",
+      verified: "2026-12-23"
+    },
+    {
+      id: "bom-generalist-officer-2026",
       levels: ["Graduate", "Postgraduate"],
       region: "All India",
       type: "Job",
-      title: "SBI Specialist Cadre Officers, fixed term (CRPD/SCO/2026-27/30)",
-      organisation: "State Bank of India",
-      description: "Specialist officer roles on a fixed-term basis. Read the advertisement for posts, experience and pay.",
-      eligibility: "Experienced professionals; see the advertisement for each post",
-      location: "As per advertisement",
-      deadline: "2026-11-09",
-      deadlineNote: "",
-      sourceUrl: "https://sbi.bank.in/web/careers/current-openings",
-      applyUrl: "https://recruitment.sbi.bank.in/crpd-sco-2026-27-30/apply",
-      verified: "2026-10-28"
-    },
-    {
-      id: "niti-aayog-internship-nov-2026",
-      levels: ["Graduate", "Postgraduate"],
-      region: "All India",
-      type: "Internship",
-      title: "NITI Aayog Internship: November application window",
-      organisation: "NITI Aayog, Government of India",
-      description: "Unpaid policy internship in New Delhi for 6 weeks to 6 months. Applications open only from the 1st to 10th of each month; the November window is for internships starting around January 2027.",
-      eligibility: "UG students who have completed 2nd year/4th semester (with 85% in Class 12), PG students and research scholars; see official rules",
-      location: "New Delhi (on-site)",
-      deadline: "2026-11-10",
-      deadlineNote: "window 1–10 November",
-      sourceUrl: "https://www.niti.gov.in/",
-      applyUrl: "https://workforindia.niti.gov.in/",
-      verified: "2026-10-28"
-    },
-    {
-      id: "rrb-ntpc-ug-2026",
-      levels: ["12th / ITI"],
-      region: "All India",
-      type: "Job",
-      title: "RRB NTPC Undergraduate Level (CEN 07/2026): 1,688 posts",
-      organisation: "Railway Recruitment Boards, Indian Railways",
-      description: "Non-technical railway posts for candidates who have passed Class 12.",
-      eligibility: "Class 12 pass (age limits and post-wise rules in the official notification)",
+      title: "Bank of Maharashtra Generalist Officer (Scale II): 500 posts",
+      organisation: "Bank of Maharashtra",
+      description: "Permanent officer posts in Scale II under Project 2026-27. Selection by written test and/or interview.",
+      eligibility: "Graduates (CA/CMA/CS also eligible) with the experience set out in the notification",
       location: "All India",
-      deadline: "2026-11-13",
-      deadlineNote: "11:59 pm; fee by 15 Nov",
-      sourceUrl: "https://rrb.indianrailways.gov.in/",
-      applyUrl: "https://www.rrbapply.gov.in/",
-      verified: "2026-10-28"
-    },
-    {
-      id: "tgpsc-aso-mpso-2026",
-      levels: ["Graduate"],
-      region: "Telangana",
-      type: "Job",
-      title: "TGPSC Assistant Statistical Officer & MPSO: 102 posts",
-      organisation: "Telangana Public Service Commission",
-      description: "Telangana state government posts of Assistant Statistical Officer and Mandal Planning and Statistical Officer. Pay scale ₹36,750–₹1,06,990.",
-      eligibility: "Graduates; subject requirements and age limits in the official TGPSC notification. OTR registration needed",
-      location: "Telangana",
-      deadline: "2026-11-27",
+      deadline: "2026-12-31",
       deadlineNote: "",
-      sourceUrl: "https://www.tgpsc.gov.in/",
-      applyUrl: "https://www.tgpsc.gov.in/",
-      verified: "2026-11-09"
+      sourceUrl: "https://bankofmaharashtra.bank.in/",
+      applyUrl: "https://bankofmaharashtra.bank.in/",
+      verified: "2026-12-23"
     },
     {
-      id: "iocl-pipelines-apprentice-2026",
+      id: "nhpc-apprentice-2026",
       levels: ["12th / ITI", "Diploma", "Graduate"],
       region: "All India",
       type: "Internship",
-      title: "IOCL Pipelines Apprentice: about 500 seats",
-      organisation: "Indian Oil Corporation Limited (Pipelines Division)",
-      description: "12-month apprenticeship with stipend as per the Apprentices Act: Technician Apprentice, Trade Apprentice (Accountant, Assistant-HR) or Data Entry Operator. Selection on merit, no written exam.",
-      eligibility: "12th pass, ITI, diploma or graduates; age 18–24 as on 30 Nov 2026. Register on NATS/NAPS first",
-      location: "Across India (5 Pipelines regions)",
-      deadline: "2026-12-05",
-      deadlineNote: "",
-      sourceUrl: "https://iocl.com/",
-      applyUrl: "https://iocl.com/",
-      verified: "2026-11-09"
+      title: "NHPC Apprentice: 136 seats (Graduate, Diploma, ITI)",
+      organisation: "NHPC Limited",
+      description: "One-year apprenticeship for freshers at NHPC’s corporate office in Faridabad, Haryana.",
+      eligibility: "Graduate, diploma or ITI holders; age 18–30. Register on NATS/NAPS as required",
+      location: "Faridabad, Haryana",
+      deadline: "2027-01-05",
+      deadlineNote: "till 5 pm",
+      sourceUrl: "https://www.nhpcindia.com/",
+      applyUrl: "https://www.nhpcindia.com/",
+      verified: "2026-12-23"
     },
     {
-      id: "dsssb-mts-je-2026",
-      levels: ["10th pass", "Diploma", "Graduate"],
-      region: "Delhi",
-      type: "Job",
-      title: "DSSSB MTS & Junior Engineer: 1,260 posts",
-      organisation: "Delhi Subordinate Services Selection Board",
-      description: "1,075 Multi-Tasking Staff and 185 Junior Engineer (Electrical) posts in Delhi Government departments. Applications open from 12 November.",
-      eligibility: "MTS: Class 10 pass. JE: as per notification",
-      location: "Delhi",
-      deadline: "2026-12-11",
-      deadlineNote: "opens 12 Nov, 12 noon",
-      sourceUrl: "https://dsssb.delhi.gov.in/",
-      applyUrl: "https://dsssbonline.nic.in/",
-      verified: "2026-11-09"
-    },
-    {
-      id: "hdfc-parivartan-ecss-2026-27",
-      levels: ["School students", "10th pass", "12th / ITI", "Diploma", "Graduate", "Postgraduate"],
+      id: "nlc-apprentice-2026",
+      levels: ["Diploma", "Graduate"],
       region: "All India",
-      type: "Scholarship",
-      title: "HDFC Bank Parivartan ECSS Scholarship 2026-27",
-      organisation: "HDFC Bank Parivartan",
-      description: "Need-based scholarship of up to ₹75,000 for students from Class 1 to postgraduate, including diploma, ITI and polytechnic. Applications are taken through the Buddy4Study portal.",
-      eligibility: "Students at recognised institutions in India; income and marks criteria apply",
-      location: "All India (online)",
-      deadline: "2026-12-15",
-      deadlineNote: "school, UG and PG forms",
-      sourceUrl: "https://www.buddy4study.com/article/parivartan-ecss-programme",
-      applyUrl: "https://www.buddy4study.com/article/parivartan-ecss-programme",
-      verified: "2026-11-09"
+      type: "Internship",
+      title: "NLC India Apprentice: 544 seats",
+      organisation: "NLC India Limited, Neyveli",
+      description: "394 Graduate Apprentice and 150 Technician (Diploma) Apprentice seats with a monthly stipend.",
+      eligibility: "Engineering/non-engineering graduates and diploma holders as per notification L&DC/05/2026",
+      location: "Neyveli, Tamil Nadu",
+      deadline: "2027-01-06",
+      deadlineNote: "",
+      sourceUrl: "https://www.nlcindia.in/",
+      applyUrl: "https://www.nlcindia.in/",
+      verified: "2026-12-23"
+    },
+    {
+      id: "grid-india-apprentice-2026",
+      levels: ["Graduate"],
+      region: "All India",
+      type: "Internship",
+      title: "GRID-INDIA Graduate Apprentice: 52 seats",
+      organisation: "Grid Controller of India Limited",
+      description: "Graduate apprenticeship in Electrical, CS/IT, HR, Civil and Finance. Must be able to join by 31 March 2027.",
+      eligibility: "B.Tech, BA, BBA, B.Com and other listed degrees. Register on the NATS portal first",
+      location: "Across India",
+      deadline: "2027-01-14",
+      deadlineNote: "till 11:45 pm",
+      sourceUrl: "https://grid-india.in/",
+      applyUrl: "https://grid-india.in/",
+      verified: "2026-12-23"
+    },
+    {
+      id: "tgpsc-technical-posts-2026",
+      levels: ["12th / ITI", "Diploma"],
+      region: "Telangana",
+      type: "Job",
+      title: "TGPSC Technical Posts: 235 vacancies",
+      organisation: "Telangana Public Service Commission",
+      description: "Technical Assistant, Surveyor, Tracer, Assistant Driller and other posts at State, Zonal and District level (Notification 08/G/MS/2026).",
+      eligibility: "ITI trade certificate or Diploma as per post; age 18–44 (relaxation as per rules). OTR needed",
+      location: "Telangana",
+      deadline: "2027-01-20",
+      deadlineNote: "till 5 pm",
+      sourceUrl: "https://www.tgpsc.gov.in/",
+      applyUrl: "https://www.tgpsc.gov.in/",
+      verified: "2026-12-23"
+    },
+    {
+      id: "isi-apprentice-2026",
+      levels: ["Diploma", "Graduate"],
+      region: "All India",
+      type: "Internship",
+      title: "Indian Statistical Institute Apprentice: 52 seats",
+      organisation: "Indian Statistical Institute (ISI)",
+      description: "12-month apprenticeship in admin, accounts, IT, library, civil and electrical. Stipend ₹12,300/month for graduates and ₹10,900 for diploma holders.",
+      eligibility: "Graduates or diploma holders who passed in 2024, 2025 or 2026; age 18–25. Google Form plus a hard copy to the centre",
+      location: "Kolkata, Delhi, Bengaluru, Chennai, Tezpur",
+      deadline: "2027-01-21",
+      deadlineNote: "online form",
+      sourceUrl: "https://www.isical.ac.in/",
+      applyUrl: "https://www.isical.ac.in/",
+      verified: "2026-12-23"
     },
     {
       id: "pm-internship-round-3",
@@ -325,20 +325,6 @@ window.KSR_CONTENT = {
       sourceUrl: "https://ksb.gov.in/",
       applyUrl: "https://online.ksb.gov.in/",
       verified: "2026-10-28"
-    },
-    {
-      id: "sample-internship",
-      sample: true,
-      type: "Internship",
-      title: "Sample listing: data analytics internship",
-      organisation: "Example organisation",
-      description: "This is a sample showing how a verified opportunity will appear. It is not a real opening.",
-      eligibility: "Final-year students and recent graduates",
-      location: "Remote",
-      deadline: "2026-12-15",
-      sourceUrl: "",
-      applyUrl: "",
-      verified: ""
     }
   ],
 
@@ -413,3 +399,14 @@ window.KSR_COMING_SOON = {
     "Awareness & Public Resources": "Government schemes and public services, explained simply."
   }
 };
+
+/* ---------- Moments (real photos) ----------
+   Add photos from your activities here. They appear on the home page automatically.
+   Only use photos you have permission to share. Put the image file next to index.html.
+   Example: { image: "circle-1.jpg", alt: "Students practising English in a circle", caption: "English Speaking Circle #1, Hyderabad" } */
+window.KSR_MOMENTS = [];
+
+/* ---------- Written guides ---------- */
+window.KSR_GUIDES = [
+  { title: "How to spot a fake job offer", description: "Five warning signs, what to check, and what to do if you’ve been asked to pay.", url: "guide-fake-job-offers.html", topic: "Awareness & Public Resources", minutes: 4 }
+];
