@@ -689,7 +689,7 @@
       if (!list.length) { if (sec) sec.hidden = true; return; }
       if (sec) sec.hidden = false;
       el.innerHTML = '<div class="moments">' + list.slice(0, 6).map(function (p) {
-        return '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy">' + (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>";
+        return '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy">' + (p.title || p.caption ? "<figcaption>" + (p.title ? '<strong class="moment-title">' + esc(p.title) + "</strong>" : "") + (p.caption ? esc(p.caption) : "") + "</figcaption>" : "") + "</figure>";
       }).join("") + "</div>";
     });
   }

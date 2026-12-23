@@ -418,7 +418,20 @@ window.KSR_COMING_SOON = {
    Add photos from your activities here. They appear on the home page automatically.
    Only use photos you have permission to share. Put the image file next to index.html.
    Example: { image: "circle-1.jpg", alt: "Students practising English in a circle", caption: "English Speaking Circle #1, Hyderabad" } */
-window.KSR_MOMENTS = [];
+window.KSR_MOMENTS = [
+  {
+    image: "moment-interview-session-1.jpg",
+    title: "Interview skills session for freshers",
+    caption: "We sat down with fresher students to talk through how to prepare for an interview: researching the role, introducing yourself, and answering with confidence.",
+    alt: "Kamal, seen from behind, speaks to a room of fresher students seated in a circle, listening closely."
+  },
+  {
+    image: "moment-interview-session-2.jpg",
+    title: "Questions freshers are afraid to ask",
+    caption: "The best part was the open conversation: what interviewers look for, how to handle nerves, and what to do when you don't know an answer.",
+    alt: "Kamal stands in the middle of the room answering questions, with students seated along both sides."
+  }
+];
 
 /* ---------- Written guides ---------- */
 window.KSR_GUIDES = [

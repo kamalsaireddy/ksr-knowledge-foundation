@@ -460,10 +460,11 @@ dialog .embed-short { margin: 0 auto; max-height: 70vh; width: auto; height: 70v
 .safe-alert-grid .notice { margin: 0; }
 @media (max-width: 760px) { .safe-alert-grid { grid-template-columns: 1fr; } }
 /* Moments */
-.moments { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
 .moments figure { margin: 0; }
 .moments img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-m); display: block; }
 .moments figcaption { font-size: .92rem; color: var(--muted); margin-top: .45rem; }
+.moment-title { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.08rem; color: var(--forest); margin-bottom: .2rem; }
 /* Guides */
 .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
 .guide-card { display: flex; flex-direction: column; gap: .45rem; text-decoration: none; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.3rem; }
