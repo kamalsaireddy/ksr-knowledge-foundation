@@ -11,7 +11,7 @@ window.KSR_CONTENT = {
   /* ---------- Impact numbers ----------
      Use real, recorded numbers only. null shows "To be updated". */
   impact: [
-    { label: "Videos published", value: 3 },
+    { label: "Videos published", value: 4 },
     { label: "Verified opportunities shared", value: 18 },
     { label: "Books collected", value: null },
     { label: "Books distributed", value: null },
@@ -91,8 +91,22 @@ window.KSR_CONTENT = {
      Leave thumbnail empty to use YouTube's own thumbnail. */
   videos: [
     {
-      id: "why-we-started",
+      id: "what-ksr-does",
       featured: true,
+      short: false,
+      title: "What KSR Knowledge Foundation does",
+      description: "Talent is everywhere. Access isn’t. In 35 seconds: verified jobs, internships and scholarships with official links, donated books passed on, and English practice where mistakes are welcome.",
+      category: "Community Stories",
+      published: "2026-12-23",
+      youtubeId: "8IYzdpmSWWw",
+      thumbnail: "",
+      sources: [],
+      captions: "",
+      reviewed: ""
+    },
+    {
+      id: "why-we-started",
+      featured: false,
       short: true,
       title: "Why we started: the gap isn’t talent, it’s access",
       description: "Working in IT, we see capable students and job seekers miss opportunities every day. Here’s what KSR Knowledge Foundation is doing about it.",
