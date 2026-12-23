@@ -345,6 +345,13 @@
       .sort(function (a, b) { return (a.deadline || "9999").localeCompare(b.deadline || "9999"); });
     var types = ["All"].concat(all.map(function (o) { return o.type; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
     var bar = $("[data-opp-filters]"), state = "All", level = "", region = "";
+    var expanded = false;
+    el.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-show-more]")) return;
+      var first = el.querySelectorAll(".opp-card").length;
+      expanded = true; draw();
+      var next = el.querySelectorAll(".opp-card")[first]; if (next) { var a = next.querySelector("a, button, summary"); if (a) a.focus(); }
+    });
     var LEVELS = ["School students", "10th pass", "12th / ITI", "Diploma", "Graduate", "Postgraduate"];
     var levels = LEVELS.filter(function (l) { return all.some(function (o) { return (o.levels || []).indexOf(l) > -1; }); });
     var regions = all.map(function (o) { return o.region; }).filter(function (r, i, a) { return r && r !== "All India" && a.indexOf(r) === i; });
@@ -356,7 +363,7 @@
     bar.addEventListener("change", function (e) {
       var s = e.target.closest("[data-filter]"); if (!s) return;
       if (s.dataset.filter === "level") level = s.value; else region = s.value;
-      draw();
+      expanded = false; draw();
     });
     function card(o) {
       var expired = o.deadline && toDate(o.deadline) < new Date();
@@ -383,8 +390,14 @@
           (!level || (o.levels || []).indexOf(level) > -1) &&
           (!region || o.region === region || o.region === "All India");
       });
+      var LIMIT = 6, total = list.length;
+      var hid = decodeURIComponent((location.hash || "").slice(1));
+      if (hid && list.some(function (o, i) { return o.id === hid && i >= LIMIT; })) expanded = true;
+      var more = !expanded && total > LIMIT ? total - LIMIT : 0;
+      if (more) list = list.slice(0, LIMIT);
       var cnt = $("[data-opp-count]"); if (cnt) cnt.textContent = list.length + (list.length === 1 ? " opportunity" : " opportunities") + " open";
-      el.innerHTML = list.length ? '<div class="card-list">' + list.map(card).join("") + "</div>" :
+      el.innerHTML = list.length ? '<div class="card-list">' + list.map(card).join("") + "</div>" +
+        (more ? '<div class="show-more"><button type="button" class="btn btn-secondary" data-show-more>Show ' + more + " more " + (more === 1 ? "opportunity" : "opportunities") + "</button></div>" : "") :
         (all.length ? '<div class="empty"><strong>Nothing open for this combination right now</strong>Try another qualification or location, or check back soon. We add new openings every week.</div>' :
         comingSoon("opportunities", "Verified opportunities are coming soon"));
       bar.hidden = !all.length;

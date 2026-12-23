@@ -40,7 +40,7 @@ window.KSR_CONFIG = {
 
   // WhatsApp Channel for free opportunity alerts, e.g. "https://whatsapp.com/channel/0029Va..."
   // Until this is filled in, the alert buttons invite people to follow on LinkedIn instead.
-  whatsappChannel: "",
+  whatsappChannel: "https://whatsapp.com/channel/0029Va9LAH9KrWQqBztCu10Q",
 
   // WhatsApp Business number for the "Chat on WhatsApp" button, digits only with country code, e.g. "919876543210".
   // Leave "" to hide the button.

@@ -481,3 +481,5 @@ dialog .embed-short { margin: 0 auto; max-height: 70vh; width: auto; height: 70v
 .checklist-steps li::before { content: counter(s); position: absolute; left: 1.1rem; top: 1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #FBE3E1; color: var(--danger); font-weight: 700; display: grid; place-items: center; }
 .checklist-steps strong { display: block; color: var(--forest); margin-bottom: .2rem; }
 .grid-2 > *, .grid-main-side > *, .grid-side-main > * { min-width: 0; }
+
+.show-more { display: flex; justify-content: center; margin-top: 1.6rem; }
