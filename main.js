@@ -27,6 +27,13 @@
     return h + (p.mi ? ":" + String(p.mi).padStart(2, "0") : "") + " " + ap;
   }
   function visible(list) { return (list || []).filter(function (x) { return CFG.showSamples || !x.sample; }); }
+  // Videos go live on their published date (India time), so scheduled uploads can be added early
+  function todayIST() { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+  function liveVideos() { var t = todayIST(); return visible(DATA.videos).filter(function (v) { return !v.published || v.published <= t; }); }
+  (function countVideos() {
+    var n = liveVideos().filter(function (v) { return v.youtubeId; }).length;
+    (DATA.impact || []).forEach(function (i) { if (/^videos published$/i.test(i.label || "")) i.value = n; });
+  })();
   function sampleBadge(x) { return x.sample ? '<span class="badge badge-sample">Sample</span>' : ""; }
 
   var LI_ICON = '<svg class="li-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M7.1 9.6h2.3V17H7.1zM8.3 6a1.3 1.3 0 1 1 0 2.7 1.3 1.3 0 0 1 0-2.7zM11 9.6h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6V17H16v-3.5c0-.8 0-1.9-1.2-1.9s-1.4.9-1.4 1.8V17H11z" fill="#fff"/></svg>';
@@ -254,7 +261,7 @@
       (v.youtubeId && !v.sample ? shareRow(videoShareText(v), pageUrl("learn.html", v.id)) : "") + "</article>";
   }
   function videoDetail(v) {
-    var all = visible(DATA.videos);
+    var all = liveVideos();
     var related = all.filter(function (x) { return x.category === v.category && x.id !== v.id; }).slice(0, 3);
     var src = (v.sources || []).filter(function (s) { return safeUrl(s.url); });
     return (v.youtubeId ? player(v) : '<div class="video-thumb">' + PLAY + "</div>") +
@@ -274,7 +281,7 @@
     });
   }
   function videos() {
-    var all = visible(DATA.videos).sort(function (a, b) { return (b.published || "").localeCompare(a.published || ""); });
+    var all = liveVideos().sort(function (a, b) { return (b.published || "").localeCompare(a.published || ""); });
     $$('[data-render="video-featured"]').forEach(function (el) {
       var f = all.filter(function (v) { return v.featured; })[0] || all[0];
       if (!f) { el.innerHTML = comingSoon("videos", "Our first videos are on the way"); return; }
@@ -630,16 +637,27 @@
   /* ---------- Home: row of short videos ---------- */
   function videoRow() {
     $$('[data-render="video-row"]').forEach(function (el) {
-      var list = visible(DATA.videos).filter(function (v) { return v.youtubeId; })
+      var list = liveVideos().filter(function (v) { return v.youtubeId; })
         .sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.published || "").localeCompare(a.published || ""); }).slice(0, 4);
       var sec = el.closest("section"); if (!list.length) { if (sec) sec.hidden = true; return; }
-      el.innerHTML = '<div class="video-row" style="--cols:' + list.length + '">' + list.map(function (v) {
-        var src = v.thumbnail || "https://i.ytimg.com/vi/" + encodeURIComponent(v.youtubeId) + "/hqdefault.jpg";
-        return '<a class="video-tile" href="' + esc(pageUrl("learn.html", v.id)) + '">' +
-          '<span class="video-tile-thumb' + (v.short ? " short" : "") + '" style="background-image:url(\'' + esc(src) + '\')"><span class="play" aria-hidden="true">' + PLAY + "</span></span>" +
-          '<span class="badge">' + esc(v.category) + '</span><span class="video-tile-title">' + esc(v.title) + "</span></a>";
-      }).join("") + "</div>";
+      el.innerHTML = '<div class="video-row" style="--cols:' + list.length + '">' + list.map(videoTile).join("") + "</div>";
     });
+    // "Watch" strips on topic pages: videos whose `pages` list names this page
+    $$('[data-render="video-strip"]').forEach(function (el) {
+      var key = el.getAttribute("data-page");
+      var list = liveVideos().filter(function (v) { return v.youtubeId && (v.pages || []).indexOf(key) > -1; })
+        .sort(function (a, b) { return (b.published || "").localeCompare(a.published || ""); }).slice(0, 4);
+      var sec = el.closest("[data-video-strip-section]");
+      if (!list.length) { if (sec) sec.hidden = true; return; }
+      if (sec) sec.hidden = false;
+      el.innerHTML = '<div class="video-row" style="--cols:' + Math.max(list.length, 2) + '">' + list.map(videoTile).join("") + "</div>";
+    });
+  }
+  function videoTile(v) {
+      var src = v.thumbnail || "https://i.ytimg.com/vi/" + encodeURIComponent(v.youtubeId) + "/hqdefault.jpg";
+      return '<a class="video-tile" href="' + esc(pageUrl("learn.html", v.id)) + '">' +
+        '<span class="video-tile-thumb' + (v.short ? " short" : "") + '" style="background-image:url(\'' + esc(src) + '\')"><span class="play" aria-hidden="true">' + PLAY + "</span></span>" +
+        '<span class="badge">' + esc(v.category) + '</span><span class="video-tile-title">' + esc(v.title) + "</span></a>";
   }
 
   /* ---------- Home: impact strip under the top section ---------- */
